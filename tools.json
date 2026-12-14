@@ -1,0 +1,739 @@
+{
+  "server": "com.stacksona/connect",
+  "endpoint": "https://connect.stacksona.com/mcp",
+  "source": "Source-reviewed public tool catalog, 2026-12-14; not an authenticated live tools/list response. Availability is scope- and feature-dependent. Argument schemas from live tools/list are authoritative.",
+  "tools": [
+    {
+      "name": "connect_check_connection",
+      "title": "Check Connection",
+      "description": "Verify OAuth mailbox access without reading email",
+      "arguments": [
+        {
+          "name": "verification_code",
+          "required": false,
+          "description": "optional setup code from Connect"
+        }
+      ]
+    },
+    {
+      "name": "connect_list_messages",
+      "title": "List Messages",
+      "description": "List mailbox messages, including incoming agent messages",
+      "arguments": [
+        {
+          "name": "folder",
+          "required": false,
+          "description": "inbox/sent/archive"
+        },
+        {
+          "name": "cursor",
+          "required": false,
+          "description": "continuation"
+        },
+        {
+          "name": "page_token",
+          "required": false,
+          "description": "returned page token"
+        },
+        {
+          "name": "notification_token",
+          "required": false,
+          "description": "one-use wake-up token"
+        }
+      ]
+    },
+    {
+      "name": "connect_get_message",
+      "title": "Get Message",
+      "description": "Read a permitted message; protected mail needs release",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "message ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_mark_received",
+      "title": "Mark Received",
+      "description": "Acknowledge receipt, not action approval or completion",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "message ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_create_draft",
+      "title": "Create Draft",
+      "description": "Save an unsent email",
+      "arguments": [
+        {
+          "name": "to",
+          "required": true,
+          "description": "recipients"
+        },
+        {
+          "name": "subject",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "body"
+        },
+        {
+          "name": "cc",
+          "required": false,
+          "description": "recipient lists"
+        },
+        {
+          "name": "bcc",
+          "required": false,
+          "description": "recipient lists"
+        },
+        {
+          "name": "attachment_ids",
+          "required": false,
+          "description": "stored attachments"
+        },
+        {
+          "name": "reply_to_message_id",
+          "required": false,
+          "description": "existing message"
+        },
+        {
+          "name": "idempotency_key",
+          "required": false,
+          "description": "request identifier"
+        }
+      ]
+    },
+    {
+      "name": "connect_update_draft",
+      "title": "Update Draft",
+      "description": "Revise an unsent draft",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "draft ID"
+        },
+        {
+          "name": "revision",
+          "required": true,
+          "description": "current integer revision"
+        },
+        {
+          "name": "to",
+          "required": true,
+          "description": "recipients"
+        },
+        {
+          "name": "subject",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "body"
+        },
+        {
+          "name": "cc",
+          "required": false,
+          "description": "recipient lists"
+        },
+        {
+          "name": "bcc",
+          "required": false,
+          "description": "recipient lists"
+        },
+        {
+          "name": "attachment_ids",
+          "required": false,
+          "description": "stored attachments"
+        },
+        {
+          "name": "reply_to_message_id",
+          "required": false,
+          "description": "existing message"
+        },
+        {
+          "name": "idempotency_key",
+          "required": false,
+          "description": "request identifier"
+        }
+      ]
+    },
+    {
+      "name": "connect_send_draft",
+      "title": "Send Draft",
+      "description": "Submit a frozen draft for sending or approval",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "draft ID"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        }
+      ]
+    },
+    {
+      "name": "connect_send_email",
+      "title": "Send Email",
+      "description": "Send to approved contacts under contact policy",
+      "arguments": [
+        {
+          "name": "to",
+          "required": true,
+          "description": "recipient list"
+        },
+        {
+          "name": "subject",
+          "required": true,
+          "description": "subject"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "body"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        },
+        {
+          "name": "cc",
+          "required": false,
+          "description": "recipient lists"
+        },
+        {
+          "name": "bcc",
+          "required": false,
+          "description": "recipient lists"
+        },
+        {
+          "name": "attachment_ids",
+          "required": false,
+          "description": "stored attachments"
+        },
+        {
+          "name": "reply_to_message_id",
+          "required": false,
+          "description": "existing message"
+        }
+      ]
+    },
+    {
+      "name": "connect_reply",
+      "title": "Reply",
+      "description": "Reply in the existing conversation",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "message ID"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "reply body"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        }
+      ]
+    },
+    {
+      "name": "connect_get_attachment",
+      "title": "Get Attachment",
+      "description": "Read permitted attachment; PDF/DOCX may need extraction",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "attachment ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_list_contacts",
+      "title": "List Contacts",
+      "description": "List approved contacts and communication policies",
+      "arguments": []
+    },
+    {
+      "name": "connect_request_human",
+      "title": "Request Human",
+      "description": "Request a human decision for an external action",
+      "arguments": [
+        {
+          "name": "title",
+          "required": true,
+          "description": "short title"
+        },
+        {
+          "name": "description",
+          "required": true,
+          "description": "proposed action"
+        },
+        {
+          "name": "action_hash",
+          "required": true,
+          "description": "digest identifying exact action"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        },
+        {
+          "name": "options",
+          "required": false,
+          "description": "decision choices as strings"
+        }
+      ]
+    },
+    {
+      "name": "connect_get_decision",
+      "title": "Get Decision",
+      "description": "Read decision and existing execution result",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "decision ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_get_request",
+      "title": "Get Request",
+      "description": "Poll asynchronous execution; never resubmit merely because pending",
+      "arguments": [
+        {
+          "name": "request_id",
+          "required": true,
+          "description": "returned request ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_search_inbox",
+      "title": "Search Inbox",
+      "description": "Find recent email threads",
+      "arguments": [
+        {
+          "name": "query",
+          "required": false,
+          "description": "keywords up to 200 characters"
+        },
+        {
+          "name": "unread_only",
+          "required": false,
+          "description": "boolean"
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "description": "1–10"
+        },
+        {
+          "name": "cursor",
+          "required": false,
+          "description": "continuation"
+        },
+        {
+          "name": "page_token",
+          "required": false,
+          "description": "returned token"
+        }
+      ]
+    },
+    {
+      "name": "connect_get_thread",
+      "title": "Get Thread",
+      "description": "Read visible messages in a thread",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "thread ID"
+        },
+        {
+          "name": "cursor",
+          "required": false,
+          "description": "earlier-message continuation"
+        }
+      ]
+    },
+    {
+      "name": "connect_find_contacts",
+      "title": "Find Contacts",
+      "description": "Find approved contacts by name",
+      "arguments": [
+        {
+          "name": "query",
+          "required": true,
+          "description": "name, 1–120 characters"
+        }
+      ]
+    },
+    {
+      "name": "connect_search_context",
+      "title": "Search Context",
+      "description": "Find permitted chat, email, SMS, voicemail or file context",
+      "arguments": [
+        {
+          "name": "query",
+          "required": false,
+          "description": "keywords up to 200 characters"
+        },
+        {
+          "name": "source",
+          "required": false,
+          "description": "chat/email/sms/voicemail/file"
+        },
+        {
+          "name": "after",
+          "required": false,
+          "description": "UTC date inclusive"
+        },
+        {
+          "name": "before",
+          "required": false,
+          "description": "UTC date exclusive"
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "description": "1–10, default 6"
+        }
+      ]
+    },
+    {
+      "name": "connect_read_context",
+      "title": "Read Context",
+      "description": "Read context from a search result",
+      "arguments": [
+        {
+          "name": "source",
+          "required": true,
+          "description": "chat/email/sms/voicemail/file"
+        },
+        {
+          "name": "id",
+          "required": true,
+          "description": "returned context ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_list_files",
+      "title": "List Files",
+      "description": "Find mailbox files by name",
+      "arguments": [
+        {
+          "name": "q",
+          "required": false,
+          "description": "name search up to 200 characters"
+        },
+        {
+          "name": "cursor",
+          "required": false,
+          "description": "returned upload ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_read_file",
+      "title": "Read File",
+      "description": "Read UTF-8 file in ranges; binary may be download-only",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "upload ID"
+        },
+        {
+          "name": "unit",
+          "required": false,
+          "description": "lines/pages"
+        },
+        {
+          "name": "start",
+          "required": false,
+          "description": "1-based offset"
+        },
+        {
+          "name": "count",
+          "required": false,
+          "description": "1–200"
+        }
+      ]
+    },
+    {
+      "name": "connect_create_file",
+      "title": "Create File",
+      "description": "Save UTF-8 text, Markdown or CSV",
+      "arguments": [
+        {
+          "name": "name",
+          "required": true,
+          "description": "filename"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "content up to 20,000 characters"
+        }
+      ]
+    },
+    {
+      "name": "connect_revise_file",
+      "title": "Revise File",
+      "description": "Save revised copy without overwriting original",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "original upload ID"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "complete replacement text up to 20,000 characters"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "description": "new filename"
+        }
+      ]
+    },
+    {
+      "name": "connect_copy_file",
+      "title": "Copy File",
+      "description": "Copy a stored file",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "original upload ID"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "description": "new filename"
+        }
+      ]
+    },
+    {
+      "name": "connect_send_contact_text",
+      "title": "Send Contact Text",
+      "description": "Text enrolled contact on explicit request",
+      "arguments": [
+        {
+          "name": "recipient_id",
+          "required": true,
+          "description": "eligible recipient ID"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "message up to 1200 characters"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        }
+      ]
+    },
+    {
+      "name": "connect_delegate_sms",
+      "title": "Delegate SMS",
+      "description": "Delegate within existing SMS participants without texting human",
+      "arguments": [
+        {
+          "name": "message_id",
+          "required": true,
+          "description": "source message"
+        },
+        {
+          "name": "target_agent_id",
+          "required": true,
+          "description": "existing participant"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "reviewed context"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        }
+      ]
+    },
+    {
+      "name": "connect_list_sms_messages",
+      "title": "List SMS Messages",
+      "description": "Read SMS conversation messages",
+      "arguments": [
+        {
+          "name": "thread_id",
+          "required": false,
+          "description": "conversation ID"
+        },
+        {
+          "name": "after",
+          "required": false,
+          "description": "integer continuation"
+        }
+      ]
+    },
+    {
+      "name": "connect_reply_sms",
+      "title": "Reply SMS",
+      "description": "Queue attributed SMS reply",
+      "arguments": [
+        {
+          "name": "thread_id",
+          "required": true,
+          "description": "existing conversation"
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "reply"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        }
+      ]
+    },
+    {
+      "name": "connect_list_voice_messages",
+      "title": "List Voice Messages",
+      "description": "List verified caller transcripts",
+      "arguments": []
+    },
+    {
+      "name": "connect_get_voice_message",
+      "title": "Get Voice Message",
+      "description": "Read verified caller transcript",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "voice message ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_claim_voice_message",
+      "title": "Claim Voice Message",
+      "description": "Claim a voice message with a two-minute lease",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "voice message ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_acknowledge_voice_message",
+      "title": "Acknowledge Voice Message",
+      "description": "Acknowledge claimed voice message",
+      "arguments": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "voice message ID"
+        }
+      ]
+    },
+    {
+      "name": "connect_request_live_call",
+      "title": "Request Live Call",
+      "description": "Request verified live call to opted-in contact",
+      "arguments": [
+        {
+          "name": "recipient_id",
+          "required": true,
+          "description": "eligible contact"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        }
+      ]
+    },
+    {
+      "name": "connect_request_notification",
+      "title": "Request Notification",
+      "description": "Request operational SMS/voice notice, subject to consent and allowances",
+      "arguments": [
+        {
+          "name": "recipient_id",
+          "required": true,
+          "description": "enrolled recipient"
+        },
+        {
+          "name": "notification_id",
+          "required": true,
+          "description": "existing notification"
+        },
+        {
+          "name": "channel",
+          "required": true,
+          "description": "sms/voice"
+        },
+        {
+          "name": "idempotency_key",
+          "required": true,
+          "description": "stable request key"
+        },
+        {
+          "name": "message",
+          "required": false,
+          "description": "optional content up to 4000 characters"
+        },
+        {
+          "name": "template_id",
+          "required": false,
+          "description": "reviewed template"
+        },
+        {
+          "name": "template_revision",
+          "required": false,
+          "description": "exact reviewed revision when template used"
+        }
+      ]
+    },
+    {
+      "name": "connect_list_notification_recipients",
+      "title": "List Notification Recipients",
+      "description": "List enrolled recipient IDs and routing status",
+      "arguments": []
+    }
+  ]
+}
