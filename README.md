@@ -4,7 +4,7 @@
 
 - Website: https://connect.stacksona.com/
 - Remote MCP: `https://connect.stacksona.com/mcp` (Streamable HTTP, OAuth)
-- Intended registry name: `com.stacksona/connect`
+- Official registry name: `com.stacksona/connect`
 
 ## Connect an agent
 
@@ -24,7 +24,7 @@ For ChatGPT, Claude, Cursor and other compatible clients, use their remote MCP c
 - Search permitted inbox context and work with mailbox files where enabled.
 - Work with SMS conversations, verified voicemail transcripts and eligible live calls or notifications where enabled and authorized.
 
-See [tool and argument reference](docs/tools.md), [machine-readable capability catalog](tools.json), [registry manifest](server.json) and [publishing instructions](docs/publishing.md). The authenticated live `tools/list` response is authoritative; tools depend on scopes, rollout, plan and routing.
+See [tool and argument reference](docs/tools.md), [machine-readable capability catalog](tools.json) and [registry manifest](server.json). The authenticated live `tools/list` response is authoritative; tools depend on scopes, rollout, plan and routing.
 
 ## Security and behavior
 
