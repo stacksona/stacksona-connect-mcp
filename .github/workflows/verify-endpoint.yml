@@ -1,0 +1,61 @@
+name: Public MCP endpoint checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - server.json
+      - tools.json
+      - .github/workflows/verify-endpoint.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify public metadata and unauthenticated OAuth challenge
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const manifest=JSON.parse(readFileSync('server.json','utf8'));
+          const catalog=JSON.parse(readFileSync('tools.json','utf8'));
+          assert.equal(manifest.name,catalog.server);
+          assert.equal(manifest.remotes[0].url,catalog.endpoint);
+          assert.equal(new Set(catalog.tools.map(t=>t.name)).size,catalog.tools.length);
+          assert.ok(catalog.tools.length>0);
+          for(const t of catalog.tools){
+            assert.match(t.name,/^[a-zA-Z0-9_.-]{1,128}$/);
+            assert.ok(t.title.trim() && t.description.trim());
+            assert.equal(new Set(t.arguments.map(a=>a.name)).size,t.arguments.length);
+            for(const a of t.arguments) assert.ok(a.description.trim());
+          }
+          const get=(url,opts={})=>fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000),...opts});
+          for(const icon of manifest.icons){
+            assert.equal(new URL(icon.src).origin,new URL(catalog.endpoint).origin);
+            const r=await get(icon.src);
+            assert.equal(r.status,200);
+            assert.equal(r.headers.get('content-type')?.split(';')[0],icon.mimeType);
+            const bytes=new Uint8Array(await r.arrayBuffer());
+            assert.ok(bytes.length>8);
+            if(icon.mimeType==='image/png')assert.deepEqual(Array.from(bytes.slice(0,8)),[137,80,78,71,13,10,26,10]);
+          }
+          const r=await get(catalog.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'public-mcp-check',version:'1.0.0'}}})});
+          assert.equal(r.status,401);
+          const challenge=r.headers.get('www-authenticate')??'';
+          assert.match(challenge,/^Bearer\s/i);
+          const url=challenge.match(/resource_metadata="([^"]+)"/)?.[1];
+          assert.ok(url,'OAuth resource metadata URL required');
+          assert.equal(new URL(url).origin,new URL(catalog.endpoint).origin);
+          const metaResponse=await get(url);
+          assert.equal(metaResponse.status,200);
+          const meta=await metaResponse.json();
+          assert.equal(meta.resource,catalog.endpoint);
+          assert.ok(meta.authorization_servers?.length>0);
+          for(const server of meta.authorization_servers) assert.equal(new URL(server).protocol,'https:');
+          console.log('Public manifest, catalog, icons and OAuth resource challenge passed.');
+          NODE
