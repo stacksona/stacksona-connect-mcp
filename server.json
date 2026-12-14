@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.stacksona/connect",
+  "title": "Stacksona Connect",
+  "description": "Email inboxes, SMS, voice and human approvals for AI agents.",
+  "version": "1.0.0",
+  "websiteUrl": "https://connect.stacksona.com/",
+  "repository": {
+    "url": "https://github.com/stacksona/stacksona-connect-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://connect.stacksona.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://connect.stacksona.com/favicon.png",
+      "mimeType": "image/png"
+    }
+  ]
+}
