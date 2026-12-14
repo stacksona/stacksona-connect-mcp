@@ -24,7 +24,7 @@ For ChatGPT, Claude, Cursor and other compatible clients, use their remote MCP c
 - Search permitted inbox context and work with mailbox files where enabled.
 - Work with SMS conversations, verified voicemail transcripts and eligible live calls or notifications where enabled and authorized.
 
-See [tool and argument reference](docs/tools.md), [registry manifest](server.json) and [publishing instructions](docs/publishing.md). The authenticated live `tools/list` response is authoritative; tools depend on scopes, rollout, plan and routing.
+See [tool and argument reference](docs/tools.md), [machine-readable capability catalog](tools.json), [registry manifest](server.json) and [publishing instructions](docs/publishing.md). The authenticated live `tools/list` response is authoritative; tools depend on scopes, rollout, plan and routing.
 
 ## Security and behavior
 
