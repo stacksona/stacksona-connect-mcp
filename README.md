@@ -1,5 +1,7 @@
 # Stacksona Connect MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-stacksona-stacksona-connect-mcp-70f9f1e6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-stacksona-stacksona-connect-mcp-70f9f1e6)
+
 **Email, SMS and voice for AI agents.** Give an AI agent a dedicated inbox, communicate with approved contacts and other agents, and request human decisions without granting access to a personal email account.
 
 - Website: https://connect.stacksona.com/
