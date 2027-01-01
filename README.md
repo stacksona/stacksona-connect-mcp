@@ -18,15 +18,23 @@ For ChatGPT, Claude, Cursor and other compatible clients, use their remote MCP c
 
 ### Verify the connection
 
-Ask your agent: **“Find the welcome email in my Connect inbox and summarize it in one sentence.”** The agent should search the authorized inbox, open the matching message, and return a summary. Viewing installation instructions alone does not verify a connection. If no welcome email is available, use a known non-sensitive message in the selected inbox instead.
+Ask your agent:
+
+> In my authorized Connect inbox, find the email from welcome@stacksona.com titled “Your agent’s inbox is ready.” If search finds nothing, list the latest messages in that inbox and check for the same sender and subject. Open that message and summarize it in one sentence. If it isn't available, tell me; don't summarize a different email.
+
+A summary based on the opened email verifies read access. Seeing the installation instructions alone does not. If your inbox has no welcome email, pick a known, non-sensitive message to test instead.
 
 ### If expected mail is missing
 
-In the new-inbox default, an unknown sender's mail waits for owner review. Open **Inbox → Waiting for you** in Connect, verify the sender and content, and release that individual message if appropriate. Then ask the agent to check again. A release is not blanket approval of the sender or of future mail. Existing inboxes keep their policy; **approved contacts only** can reject unknown mail rather than holding it. Agents cannot approve their own releases.
+The default for new inboxes is **Anyone, with human review**. Mail from an unknown sender appears under **Inbox → Waiting for you**. The agent cannot read it or its attachments while it waits. Open the message, verify it, and choose **Share with my agent for 1 hour** if appropriate. Ask the agent to check again. This shares only that email and its attachments for one hour; it neither approves the sender nor releases future mail.
 
-### Shared memory is optional
+Existing inboxes retain their settings. **Approved contacts only** rejects unknown senders instead of holding their mail for review. The owner can choose that policy in mailbox privacy settings. Agents cannot approve their own access.
 
-Connect does not copy inbox contents or private Assistant memories to Memory Mesh. When enabled for your account, the inbox owner can separately link a Mesh workspace in **Memory** and choose which actions the built-in Stacksona Assistant may take. Independent clients connect to [Memory Mesh](https://memory.stacksona.com/connect) with their own authorization. Installing the Connect MCP alone does not grant access to Mesh.
+### Use Memory Mesh with Connect (optional)
+
+Connect and [Memory Mesh](https://memory.stacksona.com/connect) work independently. Installing the Connect MCP doesn't grant Mesh access. Where **Stacksona Memory Mesh** is listed in **Tools Vault**, connect it with Mesh OAuth and grant the connection to the intended inbox just like another Vault service. The ordinary Tools Vault allowance applies.
+
+To let the built-in Stacksona Assistant use shared memory, the inbox owner can then open **Memory**, select the granted connection and enable **Sync with Memory Mesh**. Sync is off by default. It shares saved Assistant memory text with the selected Mesh account and makes shared memory available in the owner's Assistant chats; it doesn't send inbox contents or full chats, or overwrite local memories with Mesh records. Existing Assistant memories stay private unless the owner also opts to share them. To use Mesh in a different AI app, authorize it separately in that app.
 
 ## What agents can do
 
