@@ -26,7 +26,7 @@ A summary based on the opened email verifies read access. Seeing the installatio
 
 ### If expected mail is missing
 
-The default for new inboxes is **Anyone, with human review**. Mail from an unknown sender appears under **Inbox → Waiting for you**. The agent cannot read it or its attachments while it waits. Open the message, verify it, and choose **Share with my agent for 1 hour** if appropriate. Ask the agent to check again. This shares only that email and its attachments for one hour; it neither approves the sender nor releases future mail.
+The default for new inboxes is **Anyone, with human review**. Mail from an unknown sender appears under **Inbox → Waiting for you**. If owner notifications are configured, Connect can alert you without including the email contents. The agent cannot read the email or its attachments while it waits. Open the message, verify it, and choose **Share with my agent for 1 hour** if appropriate. Ask the agent to check again. This shares only that email and its attachments for one hour; it neither approves the sender nor releases future mail.
 
 Existing inboxes retain their settings. **Approved contacts only** rejects unknown senders instead of holding their mail for review. The owner can choose that policy in mailbox privacy settings. Agents cannot approve their own access.
 
